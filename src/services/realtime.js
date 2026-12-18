@@ -4,7 +4,7 @@ import { io } from 'socket.io-client'
 
 const useEnergyRealtime = (setEnergyData, setEnergyCost) => {
     useEffect(() => {
-        const socket = io('http://localhost:3000/energy', {
+        const socket = io(`${import.meta.env.VITE_APP_SERVER}/energy`, {
             transports: ['websocket'],
             reconnection: true,
             reconnectionAttempts: Infinity,
